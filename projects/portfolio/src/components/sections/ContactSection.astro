@@ -1,0 +1,150 @@
+---
+import { about, sections, site } from '../../data/site';
+import Icon from '../ui/Icon.astro';
+import SocialLinks from '../ui/SocialLinks.astro';
+---
+
+<section class="contact" id={sections.contact} aria-labelledby="contact-title">
+  <div class="reveal" data-reveal>
+    <svg
+      class="flight"
+      viewBox="0 0 156 70"
+      fill="none"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path
+        class="trail"
+        d="M4 60C30 65 60 45 50 35C39 24 26 59 61 57Q79 56 101 34"
+        stroke-width="1.6"
+        stroke-dasharray="4 6"
+      />
+      <g class="plane" stroke-width="2.5">
+        <path
+          d="M93 21Q122 12 150 5L127 49L115 32L93 21Z"
+          fill="currentColor"
+          fill-opacity=".09"
+        />
+        <path d="M115 32L150 5M115 32L113 45L120 40" />
+      </g>
+    </svg>
+    <h2 id="contact-title">Let's Talk</h2>
+    <p>Tell me what you're building, or just say salam.</p>
+    <div class="actions relative flex flex-wrap items-center justify-center gap-3">
+      <a href={site.emailUrl} class="email">
+        {about.email}
+        <Icon name="arrow-up-right" size={18} />
+      </a>
+      <button
+        type="button"
+        class="copy-email grid size-12 place-items-center rounded-full border border-white/20 text-foreground transition-colors hover:border-accent hover:text-accent-hover"
+        data-email={about.email}
+        aria-label="Copy email address"
+        title="Copy email address"
+      >
+        <span class="copy-default">
+          <Icon name="copy" size={18} />
+        </span>
+        <span class="copy-success">
+          <Icon name="check" size={18} />
+        </span>
+      </button>
+      <span
+        class="copy-status absolute -bottom-6 left-0 w-full text-xs text-accent-hover"
+        role="status"
+      ></span>
+    </div>
+    <SocialLinks />
+  </div>
+</section>
+<style>
+  .contact {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    min-height: 100dvh;
+    padding: 6rem var(--gutter);
+    text-align: center;
+  }
+  .contact::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 55% 0 0;
+    background: url('/assets/atlas-night.webp') center bottom / max(100%, 75svh)
+      100% no-repeat;
+    mask-image: linear-gradient(transparent, black 75%);
+    opacity: 0.35;
+  }
+  /* Reserve the same space above and below the content, with the footer
+     occupying the lower inset on the home page only. */
+  :global(main:has(.contact) + footer) {
+    position: relative;
+    margin-top: -6rem;
+    min-height: 6rem;
+  }
+  .reveal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .flight {
+    width: 8.5rem;
+    color: var(--color-accent);
+    margin-bottom: 1.25rem;
+  }
+  h2 {
+    font-size: clamp(2.6rem, 4.4vw, 3.75rem);
+    font-weight: 600;
+    letter-spacing: -0.055em;
+    line-height: 1.1;
+  }
+  p {
+    margin: 1rem 0 2rem;
+    font-size: clamp(1rem, 1.25vw, 1.125rem);
+    color: #b6beca;
+    text-wrap: balance;
+  }
+  .email {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0 1.35rem;
+    min-height: 3rem;
+    border-radius: 99px;
+    font-size: clamp(0.875rem, 1.15vw, 1rem);
+    font-weight: 650;
+    background: var(--color-foreground);
+    color: var(--color-background);
+    transition: background-color 0.2s;
+  }
+  .email:hover {
+    background: #cdeaff;
+  }
+  .contact :global([role='group']) {
+    margin-top: 2rem;
+    gap: 0.65rem;
+  }
+  .contact :global([role='group'] a:not(:hover, :focus-visible)) {
+    color: #b6beca;
+  }
+  @media (max-height: 550px) {
+    .flight {
+      display: none;
+    }
+    p {
+      margin: 0.6rem 0 1rem;
+    }
+    .contact {
+      padding-block: 4rem;
+    }
+    :global(main:has(.contact) + footer) {
+      margin-top: -4rem;
+      min-height: 4rem;
+      padding-block: 0.5rem;
+    }
+  }
+</style>

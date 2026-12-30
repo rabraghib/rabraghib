@@ -1,0 +1,50 @@
+---
+import { about, sections } from '../../data/site';
+import Icon from '../ui/Icon.astro';
+import SocialLinks from '../ui/SocialLinks.astro';
+const [first, last] = about.name.split(' ');
+---
+
+<section class="hero" id={sections.overview} aria-labelledby="intro-title">
+  <span id="services" class="absolute top-0" aria-hidden="true"></span>
+  <div class="atlas" aria-hidden="true"></div>
+  <div class="hero-stage">
+    <div class="hero-copy">
+      <a href="#darija" class="greeting">
+        <code>
+          golih(<b>"Salam 3likom!"</b>);
+        </code>
+        <span class="sr-only">Try this greeting in DarijaScript</span>
+        <Icon name="arrow-up-right" size={16} />
+      </a>
+      <h1 id="intro-title" aria-label={about.name}>
+        <span>{first}</span>
+        <span>
+          {last}
+          <span class="period"></span>
+        </span>
+      </h1>
+      <p class="role">
+        {about.headline}
+        <svg class="flourish" viewBox="0 0 180 16" aria-hidden="true">
+          <path d="M1 13C38 3 90 -1 135 3C152 4 171 7 179 11C151 6 129 6 109 6C72 6 33 10 3 15Q0 15 1 13Z" />
+        </svg>
+      </p>
+    </div>
+  </div>
+  <div class="hero-base">
+    <a
+      href={'#' + sections.about}
+      class="group flex items-center gap-4 font-medium"
+    >
+      <span class="circle">
+        <span class="rotate-90">
+          <Icon name="arrow-right" size={21} />
+        </span>
+      </span>
+      <span class="hidden sm:inline">Scroll to explore</span>
+      <span class="sm:hidden">About</span>
+    </a>
+    <SocialLinks />
+  </div>
+</section>

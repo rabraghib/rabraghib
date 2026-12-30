@@ -1,0 +1,27 @@
+---
+import { about } from '../../data/site';
+import Icon from './Icon.astro';
+
+const order = ['github', 'linkedin', 'x', 'instagram'];
+const profiles = [...about.profiles].sort(
+  (a, b) => order.indexOf(a.platform) - order.indexOf(b.platform)
+);
+---
+
+<div
+  class="flex flex-wrap items-center"
+  role="group"
+  aria-label="Social profiles"
+>
+  {profiles.map(profile => (
+    <a
+      class="flex size-9 sm:size-11 items-center justify-center rounded-full text-foreground transition-colors hover:bg-accent/10 hover:text-accent-hover"
+      href={profile.url}
+      target="_blank"
+      rel="noreferrer"
+      aria-label={profile.label}
+    >
+      <Icon name={profile.platform} size={23} />
+    </a>
+  ))}
+</div>

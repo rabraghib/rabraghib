@@ -1,20 +1,12 @@
-# Rabyâ Raghib Cli Card
+# Rabyâ Raghib
 
-<img width='100%' src='https://raw.githubusercontent.com/rabraghib/rabraghib/main/content/assets/projects/cli-card.png'/>
-
-## Usage via npm registry
+Run this command to see my portfolio, email and social profiles in your terminal.
 
 ```sh
 npx rabraghib
 ```
 
-## GitHub Packages Registry
-
-```sh
-npx @rabraghib/cli-card
-```
-
-## Thanks to
+## Thanks
 
 - [@chihab](https://github.com/chihab) for mentioning it.
 - [@bnb](https://github.com/bnb) for the initial idea.

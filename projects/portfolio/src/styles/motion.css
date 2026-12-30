@@ -1,0 +1,405 @@
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --settle: cubic-bezier(0.2, 0.75, 0.22, 1);
+  }
+
+  .intro .on-home {
+    animation: header-in 390ms ease-out backwards;
+  }
+  /* Keep both names on one baseline through the entrance. The pen
+     stroke finishes the role as the smaller links become visible. */
+  .intro .hero h1 {
+    animation: signature-in 640ms var(--ease-out-expo) backwards;
+  }
+  .intro .role {
+    animation: lift 510ms var(--settle) 150ms backwards;
+  }
+  .intro .role .flourish {
+    animation: draw-underline 360ms cubic-bezier(0.45, 0, 0.2, 1) 460ms
+      backwards;
+  }
+  .intro .greeting,
+  .intro .hero-base {
+    animation: clarify 380ms ease-out 340ms backwards;
+  }
+
+  /* Let the project name lead. The annotations follow the device, and
+     the terminal prints only once the source has settled. */
+  .intro .intro-copy .eyebrow {
+    animation: clarify 380ms ease-out backwards;
+  }
+  .intro .intro-copy h1 {
+    animation: typeset 620ms var(--settle) 65ms backwards;
+  }
+  .intro .intro-copy .summary {
+    animation: lift 490ms var(--settle) 190ms backwards;
+  }
+  .intro .intro-copy .actions {
+    animation: lift 450ms var(--settle) 280ms backwards;
+  }
+  .intro .intro-copy .flourish {
+    animation: draw-underline 340ms cubic-bezier(0.45, 0, 0.2, 1) 570ms
+      backwards;
+  }
+  .intro .project-intro .halo {
+    animation: power-on 700ms var(--settle) 100ms backwards;
+  }
+  .intro .project-intro .phone {
+    animation: unbox 830ms var(--settle) 190ms backwards;
+  }
+  .intro .project-intro .source {
+    animation: open-editor 575ms var(--settle) 180ms backwards;
+  }
+  .intro .project-intro .floating {
+    animation: open-editor 490ms var(--settle) 465ms backwards;
+  }
+  .intro .project-intro .notes {
+    animation-delay: 595ms;
+  }
+  .intro .project-intro .terminal div:nth-child(2) {
+    animation: type-line 235ms steps(13, end) 790ms backwards;
+    width: max-content;
+  }
+  .intro .project-intro .terminal div:last-child {
+    animation: type-line 140ms steps(7, end) 1080ms backwards;
+    width: max-content;
+  }
+  @supports (animation-timeline: view()) {
+    /* Keep these as longhands. Some browsers support view timelines
+       only when the timeline is outside the animation shorthand. */
+    .project-intro .illustration,
+    .project-intro .illustration::before {
+      animation-fill-mode: both;
+      animation-timing-function: linear;
+    }
+    .project-intro .illustration {
+      view-timeline-name: --art;
+      animation-name: drift;
+      animation-timeline: --art;
+      animation-range: exit 0% exit 100%;
+    }
+    .project-intro .illustration::before {
+      animation-name: clarify;
+      animation-direction: reverse;
+      animation-timeline: --art;
+      animation-range: exit 0% exit 90%;
+    }
+  }
+
+  .atlas {
+    translate: 0 calc(var(--travel) * 10svh);
+  }
+  .hero-copy:not(:has(:focus-visible)) {
+    translate: 0 calc(var(--travel) * 3svh);
+    opacity: clamp(0, 1.32 - var(--travel) * 1.35, 1);
+  }
+  /* Enter once, when each object reaches the viewport, including when
+     the artwork and the copy stack independently on small screens. */
+  .waiting {
+    opacity: 0;
+  }
+  .section-label h2.arriving,
+  .chapter-copy.arriving h3,
+  .story-heading.arriving,
+  .next-project.arriving {
+    animation: lift 550ms var(--settle) backwards;
+  }
+  .section-label .arriving .flourish {
+    animation: draw-underline 410ms cubic-bezier(0.45, 0, 0.2, 1) 330ms
+      backwards;
+  }
+  .chapter-copy.arriving .eyebrow,
+  .story.arriving .eyebrow {
+    animation: clarify 360ms ease-out backwards;
+  }
+  .chapter-copy.arriving .eyebrow span:nth-child(2),
+  .story.arriving .eyebrow::before {
+    transform-origin: left;
+    animation: rule 510ms var(--settle) backwards;
+  }
+  .story.arriving h2 {
+    animation: lift 510ms var(--settle) 65ms backwards;
+  }
+  .chapter-copy.arriving p,
+  .project-prose.arriving {
+    animation: lift 495ms var(--settle) 85ms backwards;
+  }
+  .story.arriving p,
+  .chapter-copy.arriving > :last-child {
+    animation: lift 450ms var(--settle) 165ms backwards;
+  }
+  .story.arriving p + p {
+    animation-delay: 235ms;
+  }
+
+  .exhibit.arriving .phone {
+    animation: phone-settle 860ms var(--settle) backwards;
+  }
+  .exhibit.arriving .glass svg {
+    animation: power-on 450ms var(--settle) 210ms backwards;
+  }
+  .exhibit.arriving .glass :is(strong, span) {
+    animation: lift 425ms var(--settle) 315ms backwards;
+  }
+  .arriving .editor {
+    animation: open-editor 545ms var(--settle) backwards;
+  }
+  .arriving .editor input {
+    animation: type-line 350ms steps(14, end) 200ms backwards;
+  }
+  .arriving .editor output {
+    animation: clarify 225ms ease-out 595ms backwards;
+  }
+
+  .bio figure.arriving {
+    transform-origin: 50% 5%;
+    animation: print-settle 770ms var(--settle) backwards;
+  }
+  .bio figure.arriving::before {
+    animation: tape 350ms var(--settle) 220ms backwards;
+  }
+  .bio figure.arriving .rays {
+    transform-origin: bottom left;
+    animation: power-on 360ms var(--settle) 440ms backwards;
+  }
+  /* Start the pen strokes as the photograph settles. */
+  .arriving .signature path {
+    stroke-dasharray: 1;
+    animation: sign var(--stroke) linear backwards;
+  }
+  .signature path:nth-child(1) {
+    --stroke: 80ms 200ms;
+  }
+  .signature path:nth-child(2) {
+    --stroke: 200ms 270ms;
+  }
+  .signature path:nth-child(3) {
+    --stroke: 290ms 465ms;
+  }
+  .signature path:nth-child(4) {
+    --stroke: 115ms 750ms;
+  }
+  .signature path:nth-child(5) {
+    --stroke: 80ms 860ms;
+  }
+  .signature path:nth-child(6) {
+    --stroke: 160ms 940ms;
+  }
+  .contact .arriving h2 {
+    animation: lift 490ms var(--settle) backwards;
+  }
+  .contact .arriving p,
+  .contact .arriving .actions,
+  .contact .arriving [role='group'] {
+    animation: clarify 400ms ease-out 90ms backwards;
+  }
+  .contact .arriving .actions {
+    animation-delay: 155ms;
+  }
+  .contact .arriving [role='group'] {
+    animation-delay: 235ms;
+  }
+  .contact .arriving .plane {
+    animation: takeoff 650ms var(--settle) backwards;
+  }
+  .contact .arriving .trail {
+    animation: draw-underline 470ms ease-out backwards;
+  }
+  .copy-status:not(:empty),
+  .is-copied .copy-success {
+    animation: lift 240ms var(--settle) backwards;
+  }
+}
+
+/* Direction follows the action. Keep the hit areas still. */
+@media (prefers-reduced-motion: no-preference) {
+  :is(
+      .button-primary,
+      .talk-link,
+      .greeting,
+      .hero-base .circle,
+      footer a,
+      [role='group'] a
+    )
+    svg,
+  .editor-bar button,
+  .story a {
+    transition:
+      translate 260ms var(--settle),
+      color 180ms ease-out,
+      background-color 180ms ease-out,
+      scale 180ms var(--settle);
+  }
+  .talk-link:is(:hover, :focus-visible) svg {
+    translate: 2px -2px;
+  }
+  .button-primary:is(:hover, :focus-visible) svg,
+  .hero-base .group:is(:hover, :focus-visible) svg,
+  footer a:is(:hover, :focus-visible) svg {
+    translate: 3px 0;
+  }
+  .actions .button-primary:is(:hover, :focus-visible) svg {
+    translate: 2px -2px;
+  }
+  [role='group'] a:is(:hover, :focus-visible) svg {
+    translate: 0 -2px;
+  }
+  .circle,
+  .copy-email {
+    transition-property: color, background-color, border-color, scale;
+  }
+  :is(.circle, .button-primary, .editor-bar button, .copy-email):active {
+    scale: 0.96;
+    transition-duration: 90ms;
+  }
+  @media (hover: hover) {
+    .phone {
+      transition: scale 550ms var(--ease-out-expo);
+    }
+    .exhibit:hover .phone {
+      scale: 1.045;
+    }
+  }
+  ::view-transition-old(root) {
+    animation-duration: 160ms;
+  }
+  ::view-transition-new(root) {
+    animation-duration: 240ms;
+  }
+}
+
+@keyframes takeoff {
+  from {
+    opacity: 0;
+    transform: translate(-26px, 18px);
+  }
+}
+@keyframes header-in {
+  from {
+    opacity: 0.65;
+  }
+}
+@keyframes clarify {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes lift {
+  from {
+    opacity: 0;
+    transform: translateY(min(0.65em, 16px));
+  }
+}
+@keyframes draw-underline {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes type-line {
+  from {
+    clip-path: inset(-0.2em 100% -0.2em 0);
+  }
+  to {
+    clip-path: inset(-0.2em 0 -0.2em 0);
+  }
+}
+@keyframes signature-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.16em) scale(0.982);
+  }
+}
+@keyframes typeset {
+  from {
+    opacity: 0;
+    transform: translateY(0.32em);
+  }
+  60% {
+    opacity: 1;
+  }
+}
+@keyframes rule {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes phone-settle {
+  from {
+    opacity: 0;
+    transform: translateY(12%) rotate(-8deg) rotateY(-38deg) rotateX(12deg);
+  }
+  45% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(0) rotate(-16deg) rotateY(-24deg) rotateX(9deg);
+  }
+}
+@keyframes unbox {
+  from {
+    opacity: 0;
+    translate: 0 8%;
+    rotate: 10deg;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes drift {
+  to {
+    translate: 0 8%;
+  }
+}
+@keyframes power-on {
+  from {
+    opacity: 0;
+    transform: scale(0.76);
+  }
+}
+@keyframes open-editor {
+  from {
+    opacity: 0;
+    transform: translateY(6%) scale(0.975);
+  }
+}
+@keyframes print-settle {
+  from {
+    opacity: 0;
+    transform: translateY(5%) rotate(6deg) scale(1.025);
+  }
+  55% {
+    opacity: 1;
+    transform: rotate(-0.65deg);
+  }
+}
+@keyframes tape {
+  from {
+    opacity: 0;
+    transform: translateY(-32%) rotate(-5deg);
+  }
+}
+@keyframes sign {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

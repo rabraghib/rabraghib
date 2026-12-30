@@ -1,0 +1,34 @@
+---
+import type { ComponentProps } from 'astro/types';
+import Seo from '../components/layout/Seo.astro';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import { site } from '../data/site';
+import '../styles/global.css';
+import '../styles/motion.css';
+type Props = ComponentProps<typeof Seo>;
+---
+
+<!doctype html>
+<html lang={site.language}>
+  <head>
+    <Seo {...Astro.props} />
+    <script is:inline src="/intro.js"></script>
+  </head>
+  <body id="top">
+    <a
+      class="fixed -top-24 left-5 z-50 rounded-full bg-accent px-5 py-3 text-background focus:top-4"
+      href="#main"
+    >
+      Skip to content
+    </a>
+    <Header />
+    <main id="main" tabindex="-1" class="outline-none">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      import '../scripts/interactions';
+    </script>
+  </body>
+</html>

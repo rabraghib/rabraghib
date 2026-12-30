@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import OverviewSection from '../components/sections/OverviewSection.astro';
+import WorkSection from '../components/sections/WorkSection.astro';
+import AboutSection from '../components/sections/AboutSection.astro';
+import ContactSection from '../components/sections/ContactSection.astro';
+import { about } from '../data/site';
+import { getWork } from '../lib/work';
+
+const work = await getWork();
+---
+
+<BaseLayout title={about.name + ' | ' + about.headline}>
+  <OverviewSection />
+  <AboutSection />
+  <WorkSection entries={work} />
+  <ContactSection />
+</BaseLayout>

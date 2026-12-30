@@ -1,0 +1,236 @@
+---
+import { about, sections, site } from '../../data/site';
+---
+
+<section class="bio" id={sections.about} aria-labelledby="about-title">
+  <figure data-reveal>
+    <div class="print">
+      <img
+        src={about.picture}
+        width="1200"
+        height="1200"
+        loading="lazy"
+        alt={site.imageAlt}
+      />
+    </div>
+    <svg
+      class="signature"
+      viewBox="0 0 138 55"
+      fill="none"
+      stroke="#fcfaf1"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path pathLength="1" d="M16 43Q34 6 32 15" />
+      <path
+        pathLength="1"
+        d="M10 27C-2 19 61 -3 48 15Q43 22 24 27Q32 27 43 42T64 49"
+      />
+      <path
+        pathLength="1"
+        d="M52 27C50 20 35 39 43 37Q47 36 54 26Q46 46 61 30C83 -3 73 3 65 20L57 37C78 14 70 40 59 37Q68 39 80 25C69 47 88 28 90 24C77 61 59 57 78 42L99 28"
+      />
+      <path pathLength="1" d="M105 26C102 20 87 39 97 36L108 24Q95 45 120 30" />
+      <path pathLength="1" d="M100 20l6-6 4 5" />
+      <path pathLength="1" d="M25 48Q76 36 130 40" />
+    </svg>
+    <svg class="rays" viewBox="0 0 64 64" fill="#46aff1" aria-hidden="true">
+      <path d="M5 27Q4 14 10 2Q16 -2 15 6L9 27Q6 31 5 27M22 34Q32 16 45 10Q51 9 47 15L26 37Q20 41 22 34M36 51Q49 43 61 44Q66 48 60 50L38 55Q32 56 36 51" />
+    </svg>
+  </figure>
+  <div class="story" data-reveal>
+    <span class="eyebrow">About me</span>
+    <h2 id="about-title">Salam, I'm Rabyâ.</h2>
+    <p>{about.bio}</p>
+  </div>
+</section>
+<style>
+  .bio {
+    position: relative;
+    display: grid;
+    align-items: center;
+    grid-template-columns: 32% 48%;
+    justify-content: center;
+    container-type: inline-size;
+    gap: 10%;
+    padding: calc(2 * var(--section-padding)) var(--gutter)
+      var(--section-padding);
+  }
+  .bio::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.07;
+    background-image: url('/assets/grain.svg');
+    mask-image: linear-gradient(transparent, black 20%, black 75%, transparent);
+  }
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .eyebrow::before {
+    content: '';
+    width: 2.5rem;
+    height: 1px;
+    background: var(--color-accent);
+  }
+  .print {
+    position: relative;
+    isolation: isolate;
+    background: radial-gradient(
+      ellipse at 14% 20%,
+      #6dcaff,
+      #1689cf 66%,
+      #03568d
+    );
+  }
+  .print::before,
+  .print::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .print::before {
+    background: radial-gradient(#001d4c66 22%, transparent 26%) 0 0 / 5px 5px;
+    mask-image: linear-gradient(40deg, black 10%, transparent 60%, black);
+  }
+  .print::after {
+    background: url('/assets/grain.svg');
+    mix-blend-mode: overlay;
+    opacity: 0.22;
+  }
+  img {
+    width: 100%;
+    filter: grayscale(1) contrast(1.12);
+    /* Leave an uneven rim of the portrait's white backdrop around the cutout. */
+    clip-path: polygon(
+      0 100%,
+      3% 89%,
+      8% 81%,
+      29% 68%,
+      36% 59%,
+      36% 55%,
+      34% 52%,
+      32% 51%,
+      30% 39%,
+      32% 36%,
+      33% 24%,
+      37% 17%,
+      45% 11%,
+      53% 11%,
+      60% 15%,
+      65% 23%,
+      67% 35%,
+      70% 37%,
+      68% 49%,
+      65% 51%,
+      63% 58%,
+      70% 69%,
+      91% 80%,
+      96% 86%,
+      100% 100%
+    );
+  }
+  figure {
+    position: relative;
+    width: 94%;
+    background: #fffefa;
+    padding: 2%;
+    rotate: -4deg;
+    box-shadow: 0 18px 36px -8px #0009;
+    transition: rotate 0.55s var(--ease-out-expo);
+  }
+  figure::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    width: 42%;
+    height: 9%;
+    top: -4%;
+    left: 28%;
+    rotate: 9deg;
+    background:
+      repeating-linear-gradient(87deg, #fff2 0px, transparent 2px), #ddd1b8bd;
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      99% 15%,
+      100% 25%,
+      99% 40%,
+      100% 60%,
+      99% 80%,
+      100% 100%,
+      0 100%,
+      1% 76%,
+      0 54%,
+      1% 38%,
+      0 20%
+    );
+  }
+  .signature {
+    position: absolute;
+    width: 46%;
+    right: 4%;
+    bottom: 4.5%;
+    rotate: -7deg;
+    filter: drop-shadow(0 2px 2px #0009);
+  }
+  .rays {
+    position: absolute;
+    top: -11%;
+    right: -16%;
+    width: 19%;
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    img {
+      transition: filter 0.55s var(--ease-out-expo);
+    }
+    figure:hover {
+      rotate: -1deg;
+    }
+    figure:hover img {
+      filter: grayscale(0) contrast(1);
+    }
+  }
+
+  .story {
+    position: relative;
+  }
+  h2 {
+    margin-block: 0.4em 0.5em;
+    font-size: clamp(2rem, 4.5cqw, 3.6rem);
+    font-weight: 600;
+    letter-spacing: -0.05em;
+    line-height: 1.15;
+  }
+  p {
+    max-width: 29em;
+    font-size: clamp(1.0625rem, 1.6cqw, 1.25rem);
+    letter-spacing: -0.015em;
+    line-height: 1.7;
+    color: #b3b6c2;
+    text-wrap: pretty;
+  }
+  @media (max-width: 740px) {
+    .bio {
+      display: block;
+    }
+    figure {
+      width: min(66%, 16rem);
+      padding: 0.35rem;
+      margin: 1rem auto 3rem;
+    }
+    .story {
+      max-width: 31rem;
+      margin-inline: auto;
+    }
+    h2 {
+      font-size: clamp(2rem, 10cqw, 3rem);
+    }
+  }
+</style>

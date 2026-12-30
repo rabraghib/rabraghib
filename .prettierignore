@@ -1,0 +1,13 @@
+# Dependencies, caches, and generated build output
+node_modules/
+.astro/
+.runtime/
+dist/
+tmp/
+package-lock.json
+
+# Generated profile; edit the EJS source and regenerate instead
+/README.md
+
+# EJS templates need a dedicated parser; do not treat them as plain Markdown
+**/*.ejs
