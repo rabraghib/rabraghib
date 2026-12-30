@@ -1,0 +1,72 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { routes } from '../../data/site';
+import Icon from '../ui/Icon.astro';
+import Showcase from './Showcase.astro';
+interface Props {
+  entry: CollectionEntry<'work'>;
+  index: number;
+}
+const { entry, index } = Astro.props;
+const { data } = entry;
+---
+
+<article class="chapter" data-project={entry.id}>
+  <div class="chapter-copy" data-reveal>
+    <div class="eyebrow flex items-center gap-4">
+      <span>{String(index).padStart(2, '0')}</span>
+      <span class="w-10 h-px bg-current"></span>
+      {data.topics.slice(0, 2).join(' / ')}
+    </div>
+    <h3>
+      <a href={routes.project(entry.id)}>{data.title}</a>
+    </h3>
+    <p>{data.description}</p>
+    <div class="flex flex-wrap items-center gap-4">
+      <a
+        href={routes.project(entry.id)}
+        class="button-primary"
+        aria-label={'Explore project: ' + data.title}
+      >
+        Explore project <Icon name="arrow-right" size={18} />
+      </a>
+      {data.liveUrl && (
+        <a
+          class="circle"
+          href={data.liveUrl}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={'Visit ' + data.title}
+        >
+          <Icon name="external-link" size={19} />
+        </a>
+      )}
+      {data.sourceUrl && (
+        <a
+          class="circle"
+          href={data.sourceUrl}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={data.title + ' source code'}
+        >
+          <Icon name="github" size={22} />
+        </a>
+      )}
+    </div>
+  </div>
+  {entry.id === 'darijascript' ? (
+    <div class="exhibit" id="darija" data-reveal>
+      <Showcase entry={entry} />
+    </div>
+  ) : (
+    <a
+      class="exhibit"
+      data-reveal
+      href={routes.project(entry.id)}
+      tabindex="-1"
+      aria-hidden="true"
+    >
+      <Showcase entry={entry} />
+    </a>
+  )}
+</article>

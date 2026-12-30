@@ -1,0 +1,20 @@
+<!-- Generated from content/README.md.ejs and content/data/about.ts. Run npm run build:readme to update. -->
+
+<p align="right">
+<% for (const badge of badges) { -%>
+  <a href="<%= badge.url %>">
+    <img src="<%= badge.src %>" alt="<%= badge.alt %>" />
+  </a>
+<% } -%>
+</p>
+
+## Salam, I'm <%= about.name.split(' ')[0] %> 👋
+
+<%- about.bio %>
+
+## Selected work
+
+- [EnsamienHub](<%= about.website %>/work/ensamien-hub/) — A community-driven platform helping ENSAM Casablanca students navigate their academic journey.
+- [DarijaScript](<%= about.website %>/work/darijascript/) — An experimental programming language inspired by Moroccan Arabic.
+
+[Visit my portfolio](<%= about.website %>)

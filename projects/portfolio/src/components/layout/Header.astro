@@ -1,0 +1,51 @@
+---
+import { about, routes, sections } from '../../data/site';
+import Logo from '../../icons/logo.svg';
+import Icon from '../ui/Icon.astro';
+const anchor = Astro.url.pathname === routes.home ? '#' : '/#';
+---
+
+<header class:list={['masthead', { 'on-home': anchor === '#' }]}>
+  <a href={routes.home} aria-label={about.name + ', home'}>
+    <Logo class="h-8 w-11 sm:h-10 sm:w-14" aria-hidden="true" />
+  </a>
+  <div class="hidden items-center gap-2.5 border-l border-line pl-7 text-sm font-medium sm:flex">
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="10" />
+      <ellipse cx="12" cy="12" rx="4.5" ry="10" />
+      <path d="M2 12h20" />
+    </svg>
+    Morocco <time class="font-mono text-slate-300" id="local-time"></time>
+  </div>
+  <nav
+    class="ml-auto flex items-center gap-5 text-sm font-semibold sm:gap-10 sm:text-base"
+    aria-label="Main"
+  >
+    <a href={anchor + sections.about}>About</a>
+    <a href={anchor + sections.work}>Work</a>
+    <a href={anchor + sections.contact} class="talk-link">
+      Let's Talk <Icon name="arrow-up-right" size={17} />
+    </a>
+  </nav>
+</header>
+<script>
+  const clock = document.querySelector('#local-time');
+  const format = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Africa/Casablanca',
+    hour: '2-digit',
+    minute: '2-digit'
+  });
+  if (clock) {
+    const update = () => (clock.textContent = format.format(new Date()));
+    update();
+    setInterval(update, 10000);
+  }
+</script>

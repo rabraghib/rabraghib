@@ -1,0 +1,19 @@
+---
+import { about } from '../../data/site';
+import Icon from '../ui/Icon.astro';
+---
+
+<footer class="mx-[var(--gutter)] flex flex-wrap items-center justify-between gap-4 py-6 text-sm text-muted">
+  <p>
+    © {new Date().getFullYear()} {about.name}
+  </p>
+  <a
+    href="#top"
+    class="inline-flex items-center gap-2 py-3 transition-colors hover:text-accent-hover"
+  >
+    Back to top{' '}
+    <span class="-rotate-90">
+      <Icon name="arrow-right" size={14} />
+    </span>
+  </a>
+</footer>

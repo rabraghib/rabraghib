@@ -1,0 +1,306 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TopicList from '../../components/work/TopicList.astro';
+import ProjectPreview from '../../components/work/ProjectPreview.astro';
+import Icon from '../../components/ui/Icon.astro';
+import { about, routes } from '../../data/site';
+import { getWork } from '../../lib/work';
+
+export async function getStaticPaths() {
+  const work = await getWork();
+  return work.map((entry, index) => ({
+    params: { slug: entry.id },
+    props: { entry, next: work[(index + 1) % work.length] }
+  }));
+}
+interface Props {
+  entry: CollectionEntry<'work'>;
+  next: CollectionEntry<'work'>;
+}
+
+const { entry, next } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
+const isLanguage = entry.id === 'darijascript';
+---
+
+<BaseLayout
+  title={data.title + ' | ' + about.name}
+  description={data.description}
+  image={data.image}
+  imageAlt={data.imageAlt}
+>
+  <article class="overflow-x-clip">
+    <header class="project-intro">
+      <div class="intro-copy">
+        <h1 class:list={{ language: isLanguage }}>
+          {data.title}
+          <svg class="flourish" viewBox="0 0 200 24" aria-hidden="true">
+            <path d="M1 20C36 6 102 -2 154 2C176 4 194 8 199 12C175 8 144 8 121 9C77 10 37 16 5 23Q0 24 1 20Z" />
+          </svg>
+        </h1>
+        <p class="summary">{data.description}</p>
+        <div class="actions flex flex-wrap items-center gap-x-7 gap-y-3">
+          {data.liveUrl && (
+            <a
+              class="button-primary"
+              href={data.liveUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {isLanguage ? 'Open playground' : 'Visit ' + data.title}
+              <Icon name="arrow-up-right" size={17} />
+            </a>
+          )}
+          {data.sourceUrl && (
+            <a
+              class="inline-flex min-h-12 items-center gap-2.5 font-semibold transition-colors hover:text-accent-hover"
+              href={data.sourceUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <Icon name="github" size={21} /> GitHub
+            </a>
+          )}
+        </div>
+      </div>
+      <ProjectPreview entry={entry} />
+    </header>
+
+    <section class="project-story" aria-labelledby="story-title">
+      <div class="story-heading" data-reveal>
+        <h2 id="story-title">{data.storyTitle}</h2>
+        <TopicList topics={data.topics} />
+      </div>
+      <div class="project-prose" data-reveal>
+        <Content />
+      </div>
+    </section>
+
+    {next.id !== entry.id && (
+      <a
+        class="next-project"
+        data-reveal
+        href={routes.project(next.id)}
+        aria-label={'Next project: ' + next.data.title}
+      >
+        <div>
+          <span class="eyebrow">Next project</span>
+          <span class="next-title">
+            {next.data.title} <Icon name="arrow-right" />
+          </span>
+        </div>
+        <div class="peek">
+          <ProjectPreview entry={next} compact />
+        </div>
+      </a>
+    )}
+  </article>
+</BaseLayout>
+
+<style>
+  .project-intro,
+  .project-story {
+    margin-inline: var(--gutter);
+    display: grid;
+    grid-template-columns: 47% 49%;
+    justify-content: space-between;
+    container-type: inline-size;
+  }
+  .project-intro {
+    align-items: center;
+    min-height: min(74svh, 48rem);
+    padding-block: 2rem var(--section-padding);
+  }
+  .intro-copy {
+    position: relative;
+    z-index: 1;
+  }
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: #c0c4cf;
+  }
+  .eyebrow::before {
+    content: '';
+    width: 2.5rem;
+    height: 1px;
+    background: var(--color-accent);
+  }
+  h1 {
+    position: relative;
+    display: inline-block;
+    margin: 0 0 0.46em -0.05em;
+    font-size: 7.65cqw;
+    font-weight: 700;
+    line-height: 1.07;
+    letter-spacing: -0.071em;
+    overflow-wrap: anywhere;
+  }
+  h1 .flourish {
+    left: auto;
+    right: 0;
+    translate: none;
+    width: 32%;
+  }
+  /* Leave room for the descender in “Script”. */
+  .language .flourish {
+    top: 115%;
+  }
+  h1.language {
+    margin-bottom: 0.63em;
+  }
+  .summary {
+    max-width: 24em;
+    font-size: clamp(1.125rem, 1.8cqw, 1.45rem);
+    line-height: 1.55;
+    letter-spacing: -0.02em;
+    color: #c2c6d0;
+    text-wrap: pretty;
+  }
+  .actions {
+    margin-top: clamp(2rem, 3cqw, 2.5rem);
+  }
+  .project-story {
+    position: relative;
+    padding-block: var(--section-padding) calc(1.65 * var(--section-padding));
+  }
+  h2 {
+    max-width: 12em;
+    font-size: clamp(2.25rem, 4.35cqw, 3.5rem);
+    line-height: 1.12;
+    letter-spacing: -0.055em;
+    word-spacing: 0.06em;
+    font-weight: 600;
+  }
+  .project-prose {
+    color: #b3b6c2;
+    font-size: clamp(1.0625rem, 1.55cqw, 1.25rem);
+    line-height: 1.75;
+    letter-spacing: -0.015em;
+    text-wrap: pretty;
+  }
+  .project-prose :global(p + p) {
+    margin-top: 1em;
+  }
+  .project-prose :global(code) {
+    color: #ffc97c;
+    font-size: 0.94em;
+  }
+  .project-prose :global(a) {
+    color: var(--color-foreground);
+    text-decoration: underline var(--color-accent) 1px;
+    text-underline-offset: 0.22em;
+  }
+  .project-prose :global(a:hover) {
+    color: var(--color-accent-hover);
+  }
+  .next-project {
+    display: flex;
+    align-items: center;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    margin: 0 var(--gutter) calc(var(--section-padding) * 0.7);
+    padding: clamp(2rem, 5vw, 5rem) clamp(1.5rem, 5vw, 4.5rem);
+    border-radius: clamp(1rem, 1.6vw, 1.5rem);
+    background: #101218;
+    container-type: inline-size;
+  }
+  .next-title {
+    display: flex;
+    align-items: center;
+    gap: 0.3em;
+    font-size: min(6cqw, 4.75rem);
+    font-weight: 600;
+    letter-spacing: -0.06em;
+    margin-top: 0.35em;
+    line-height: 1.1;
+  }
+  .next-title :global(svg) {
+    width: 0.9em;
+    height: 0.9em;
+    color: var(--color-accent);
+  }
+  .peek {
+    position: absolute;
+    z-index: -1;
+    aspect-ratio: 1.1;
+    height: 135%;
+    bottom: 0;
+    right: 9%;
+    transform: translateY(36%);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .peek,
+    .next-title :global(svg) {
+      transition: translate 550ms var(--ease-out-expo);
+    }
+    .next-project:is(:hover, :focus-visible) .peek {
+      translate: 0 -6%;
+    }
+    .next-project:is(:hover, :focus-visible) .next-title :global(svg) {
+      translate: 0.15em 0;
+    }
+  }
+  @media (max-width: 860px) {
+    .project-intro,
+    .project-story {
+      grid-template-columns: 100%;
+      max-width: min(100% - var(--gutter) * 2, 36rem);
+      margin-inline: auto;
+    }
+    .project-intro {
+      padding-block: var(--section-padding) 0;
+      gap: 2.5rem;
+    }
+    .intro-copy {
+      text-align: center;
+    }
+    .actions {
+      justify-content: center;
+    }
+    h1 {
+      font-size: 15.8cqw;
+      margin-bottom: 0.58em;
+    }
+    .summary {
+      margin-inline: auto;
+      text-wrap: balance;
+      font-size: clamp(1rem, 4.5cqw, 1.25rem);
+    }
+    .project-story {
+      gap: 1.75rem;
+      padding-top: calc(1.5 * var(--section-padding));
+    }
+    h2 {
+      font-size: clamp(2rem, 9cqw, 3rem);
+    }
+  }
+  @media (max-width: 600px) {
+    .next-project {
+      padding-bottom: 42vw;
+    }
+    .next-title {
+      font-size: 12cqw;
+    }
+    .peek {
+      right: 50%;
+      height: 85%;
+      transform: translate(50%, 36%);
+    }
+  }
+  @media (max-width: 400px) {
+    .actions {
+      column-gap: 1.125rem;
+      font-size: 0.8125rem;
+    }
+    .button-primary {
+      padding-inline: 0.95rem;
+      font-size: inherit;
+      gap: 0.45rem;
+    }
+  }
+</style>

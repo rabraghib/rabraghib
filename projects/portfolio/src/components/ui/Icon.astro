@@ -1,0 +1,36 @@
+---
+import arrowUpRight from '../../icons/heroicons/arrow-up-right.svg';
+import arrowRight from '../../icons/heroicons/arrow-right.svg';
+import arrowLeft from '../../icons/heroicons/arrow-left.svg';
+import externalLink from '../../icons/heroicons/arrow-top-right-on-square.svg';
+import copy from '../../icons/heroicons/document-duplicate.svg';
+import check from '../../icons/heroicons/check.svg';
+import github from '../../icons/social/github.svg';
+import linkedin from '../../icons/social/linkedin.svg';
+import x from '../../icons/social/x.svg';
+import instagram from '../../icons/social/instagram.svg';
+
+// Keep the original social artwork; interface icons are Heroicons 24 outline.
+const icons = {
+  github,
+  linkedin,
+  x,
+  instagram,
+  copy,
+  check,
+  'arrow-up-right': arrowUpRight,
+  'arrow-right': arrowRight,
+  'arrow-left': arrowLeft,
+  'external-link': externalLink
+};
+
+interface Props {
+  name: keyof typeof icons;
+  size?: number;
+}
+
+const { name, size = 20 } = Astro.props;
+const Svg = icons[name];
+---
+
+<Svg width={size} height={size} focusable="false" aria-hidden="true" />

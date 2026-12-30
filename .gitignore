@@ -1,45 +1,22 @@
-# See http://help.github.com/ignore-files/ for more about ignoring files.
+# Build and local verification output
+/dist/
+/tmp/
+/node_modules/
+.astro/
+.runtime/
+*.tgz
 
-# compiled output
-/dist
-/tmp
-/out-tsc
-
-# dependencies
-/node_modules
-
-# IDEs and editors
-/.idea
-.project
-.classpath
-.c9/
-*.launch
-.settings/
-*.sublime-workspace
-
-# IDE - VSCode
+# Editor and operating system files
+.idea/
 .vscode/*
 !.vscode/settings.json
 !.vscode/tasks.json
 !.vscode/launch.json
 !.vscode/extensions.json
-
-# misc
-/.sass-cache
-/connect.lock
-/coverage
-/libpeerconnection.log
-npm-debug.log
-yarn-error.log
-testem.log
-/typings
-
-# System Files
 .DS_Store
 Thumbs.db
 
-.angular
-
-# Firebase
-**/.firebase
-firebase-debug.log
+# Logs and Firebase local state
+npm-debug.log*
+**/.firebase/
+firebase-debug.log*

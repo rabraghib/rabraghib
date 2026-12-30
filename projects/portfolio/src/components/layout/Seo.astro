@@ -1,0 +1,51 @@
+---
+import { about, routes, site } from '../../data/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  imageAlt?: string;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description = about.bio,
+  image = about.picture,
+  imageAlt = site.imageAlt,
+  noindex = false
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const socialImage = new URL(image, Astro.site);
+---
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="theme-color" content="#08090c" />
+<link
+  rel="preload"
+  href="/assets/fonts/manrope-variable.ttf"
+  as="font"
+  type="font/ttf"
+  crossorigin
+/>
+<link rel="canonical" href={canonical} />
+<link rel="icon" href={site.favicon} sizes="any" />
+<link rel="sitemap" href={routes.sitemap} />
+{noindex && <meta name="robots" content="noindex, follow" />}
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:type" content="website" />
+<meta property="og:url" content={canonical} />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:image" content={socialImage} />
+<meta property="og:image:alt" content={imageAlt} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content={`@${about.handle}`} />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={socialImage} />
+<meta name="twitter:image:alt" content={imageAlt} />

@@ -1,0 +1,23 @@
+---
+interface Props {
+  topics: string[];
+}
+const { topics } = Astro.props;
+---
+
+<ul
+  class="mt-6 flex flex-wrap items-center gap-y-2 font-mono text-sm text-muted"
+  aria-label="Technologies and topics"
+>
+  {topics.map(topic => (
+    <li>{topic}</li>
+  ))}
+</ul>
+
+<style>
+  li + li::before {
+    content: '·';
+    margin-inline: 0.85em;
+    color: var(--color-accent);
+  }
+</style>

@@ -1,0 +1,318 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import CampusPhone from './CampusPhone.astro';
+interface Props {
+  entry: CollectionEntry<'work'>;
+  compact?: boolean;
+}
+const { entry, compact } = Astro.props;
+const messages = ['Salam 3likom!', 'Labas?'];
+---
+
+<div class="illustration" data-art={entry.id} aria-hidden="true">
+  <div class="halo"></div>
+  {entry.id === 'ensamien-hub' ? (
+    <>
+      <CampusPhone />
+      {!compact && (
+        <>
+          <div class="pane reminder floating">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+            >
+              <rect x="3" y="5" width="18" height="16" rx="3" />
+              <path d="M7 3v4m10-4v4M3 10h18m-13 5h2" />
+            </svg>
+            <div>
+              <small>Next class · 09:00</small>
+              <strong>Thermodynamics</strong>
+            </div>
+          </div>
+          <div class="pane notes floating">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+            >
+              <path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9ZM14 3v6h6M8 13h8m-8 4h5" />
+            </svg>
+            <div>
+              <small>Course materials</small>
+              <strong>Lecture notes.pdf</strong>
+            </div>
+          </div>
+        </>
+      )}
+    </>
+  ) : entry.id === 'darijascript' ? (
+    <>
+      <div class="pane source">
+        <div class="window-title">
+          <i></i>
+          <i></i>
+          <i></i>
+          <span>hello_world.ds</span>
+        </div>
+        <div class="listing">
+          {messages.map((message, index) => (
+            <div>
+              <span>{index + 1}</span>
+              <code>
+                <b>golih</b>(<em>"{message}"</em>);
+              </code>
+            </div>
+          ))}
+        </div>
+      </div>
+      {!compact && (
+        <div class="pane terminal floating">
+          <div class="terminal-label">&gt;_ Terminal</div>
+          {messages.map(message => (
+            <div>{message}</div>
+          ))}
+        </div>
+      )}
+    </>
+  ) : (
+    <img class="w-full rounded-xl" src={entry.data.image} alt="" />
+  )}
+</div>
+
+<style>
+  .illustration {
+    --glow: #256aff;
+    --highlight: #91caff;
+    --shadow: #1236b2;
+    position: relative;
+    display: grid;
+    place-items: center;
+    isolation: isolate;
+    container-type: inline-size;
+    aspect-ratio: 1.1;
+    perspective: 1100px;
+    user-select: none;
+    pointer-events: none;
+  }
+  [data-art='darijascript'] {
+    --glow: #8650ee;
+    --highlight: #eac3f3;
+    --shadow: #47228e;
+  }
+  .illustration::before,
+  .illustration::after,
+  .halo {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .illustration::before {
+    inset: -50%;
+    background: radial-gradient(closest-side, var(--glow), transparent);
+    opacity: 0.4;
+  }
+  .illustration::after {
+    inset: -20%;
+    background: radial-gradient(
+        circle,
+        var(--highlight) 0.85px,
+        transparent 1.2px
+      )
+      center / clamp(9px, 2.6cqw, 18px) clamp(9px, 2.6cqw, 18px);
+    mask-image: radial-gradient(closest-side, black 42%, transparent 100%);
+    opacity: 0.28;
+  }
+  .halo {
+    width: 76%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background:
+      radial-gradient(#0e0d3059 1.1px, transparent 1.35px) 0 0 / 5px 5px,
+      radial-gradient(
+        circle at 70% 12%,
+        var(--highlight),
+        var(--glow) 54%,
+        var(--shadow)
+      );
+    box-shadow: inset 0 1px 2px #ffffff52;
+    rotate: -15deg;
+  }
+  .halo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+      circle at 70% 12%,
+      var(--highlight),
+      var(--glow) 54%,
+      var(--shadow)
+    );
+    mask-image: linear-gradient(25deg, transparent 12%, black 60%);
+  }
+  .illustration :global(.phone) {
+    width: 38cqw;
+    transform: rotate(-12deg) rotateY(19deg) rotateX(5deg);
+    border-radius: 6.3cqw;
+    padding: 1.55cqw;
+    box-shadow:
+      0 0 0 0.18cqw #798090,
+      0 0 0 0.43cqw #d9dfed,
+      -0.5cqw 0 0.1cqw 0.45cqw #686d7b,
+      -1cqw 0 0.12cqw 0.38cqw #101727,
+      -3cqw 5cqw 8cqw #01062695;
+  }
+  .illustration :global(.glass) {
+    border-radius: 5cqw;
+    background: linear-gradient(145deg, #699cff, #356cff 45%, #2543d7);
+    font-size: 1.85cqw;
+  }
+  .illustration :global(.glass strong) {
+    font-size: 4cqw;
+  }
+  .illustration :global(.glass::before) {
+    top: 2.75cqw;
+    width: 11cqw;
+    height: 2.8cqw;
+  }
+  .pane {
+    position: absolute;
+    background: linear-gradient(130deg, #232939fa, #0f121df5);
+    box-shadow:
+      inset 0 0 0 1px #ffffff38,
+      0 2cqw 5cqw #04071666,
+      0 0.3cqw 0.6cqw #0003;
+    border-radius: 2.6cqw;
+    font-size: 3cqw;
+  }
+  .reminder,
+  .notes {
+    display: flex;
+    align-items: center;
+    gap: 2.2cqw;
+    padding: 2.5cqw 3.4cqw 2.5cqw 2.5cqw;
+    font-size: 2.75cqw;
+    letter-spacing: -0.02em;
+    line-height: 1.45;
+  }
+  .floating svg {
+    width: 7.4cqw;
+    background: #3987ff38;
+    color: #8fc1ff;
+    border-radius: 2cqw;
+    padding: 1.65cqw;
+  }
+  .floating small {
+    display: block;
+    color: #bdc3d3;
+    font-size: 0.81em;
+  }
+  .reminder {
+    top: 20%;
+    right: 1%;
+    rotate: 6deg;
+  }
+  .notes {
+    left: 2%;
+    bottom: 20%;
+    rotate: -5deg;
+  }
+  .notes svg {
+    color: #9ae6d2;
+    background: #4bc4a529;
+  }
+  .source,
+  .terminal {
+    font-family: var(--font-mono);
+    letter-spacing: -0.02em;
+  }
+  .source {
+    width: 86%;
+    left: 1%;
+    top: 19%;
+    rotate: -6deg;
+    background: linear-gradient(125deg, #252637, #0d0f1e);
+    overflow: hidden;
+  }
+  .window-title {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1cqw;
+    padding-inline: 4cqw;
+    height: 10cqw;
+    background: #ffffff08;
+    border-bottom: 1px solid #ffffff17;
+    color: #d2cede;
+    font-size: 0.85em;
+  }
+  .window-title span {
+    position: absolute;
+    width: 100%;
+    left: 0;
+    text-align: center;
+  }
+  i {
+    width: 2cqw;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #fc6b6b;
+  }
+  i:nth-child(2) {
+    background: #ffcd51;
+  }
+  i:nth-child(3) {
+    background: #48d892;
+  }
+  .listing {
+    padding: 5cqw 0 12cqw 5cqw;
+    line-height: 1.8;
+    font-size: 4.1cqw;
+  }
+  .listing > div {
+    display: flex;
+    align-items: center;
+    gap: 5cqw;
+  }
+  .listing span {
+    font-size: 0.7em;
+    color: #8b8ba9;
+  }
+  b {
+    color: #ffc97c;
+  }
+  em {
+    font-style: normal;
+    color: #b8e692;
+  }
+  .terminal {
+    width: 57%;
+    right: 0;
+    bottom: 14%;
+    rotate: 5deg;
+    padding: 3cqw 5cqw 4cqw;
+    background: linear-gradient(120deg, #1d192efc, #0b0915);
+    font-size: 3.35cqw;
+  }
+  .terminal-label {
+    color: #c7adff;
+    font-size: 0.76em;
+    margin-bottom: 1.5cqw;
+  }
+  .terminal div:last-child::after {
+    content: '';
+    display: inline-block;
+    width: 0.5em;
+    height: 1em;
+    margin-left: 0.3em;
+    vertical-align: -0.12em;
+    background: #c7adff;
+  }
+</style>

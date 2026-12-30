@@ -3,7 +3,13 @@
   "version": "22.2.3",
   "description": "A personal card for Rabyâ Raghib (@rabraghib)",
   "bin": {
-    "rabraghib": "./bin/cli.js"
+    "rabraghib": "./bin/cli.cjs"
+  },
+  "files": [
+    "bin"
+  ],
+  "engines": {
+    "node": ">=22"
   },
   "keywords": [
     "card",

@@ -1,0 +1,26 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import WorkCard from '../work/WorkCard.astro';
+import { sections } from '../../data/site';
+interface Props {
+  entries: CollectionEntry<'work'>[];
+}
+const { entries } = Astro.props;
+---
+
+<section class="work" id={sections.work} aria-labelledby="work-title">
+  <div id="work" class="section-label">
+    <h2 id="work-title" data-reveal>
+      Selected{' '}
+      <span>
+        Work
+        <svg class="flourish" viewBox="0 0 200 24" aria-hidden="true">
+          <path d="M1 20C36 6 102 -2 154 2C176 4 194 8 199 12C175 8 144 8 121 9C77 10 37 16 5 23Q0 24 1 20Z" />
+        </svg>
+      </span>
+    </h2>
+  </div>
+  {entries.map((entry, i) => (
+    <WorkCard entry={entry} index={i + 1} />
+  ))}
+</section>
