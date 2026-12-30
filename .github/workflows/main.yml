@@ -7,29 +7,34 @@ on:
 jobs:
   release:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     outputs:
       released: ${{ steps.releaser.outputs.released }}
       tag: ${{ steps.releaser.outputs.tag }}
-      version: ${{ steps.releaser.outputs.version }}
       release_notes: ${{ steps.releaser.outputs.release_notes }}
-      artifacts-key: "release-artifacts"
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v6
         with:
-          node-version: "22"
-          cache: "yarn"
-      - run: yarn --frozen-lockfile
-      - name: 📝 Build README template
-        run: yarn nx run content:readme
-      - uses: rabraghib/releaser-action@v1
+          node-version-file: .github/.node-version
+          cache: npm
+      - run: npm ci
+      - name: 📝 Generate the profile
+        run: npm run build:readme
+      - uses: rabraghib/releaser-action@v2.1
         id: releaser
         with:
+          extra-files: |
+            README.md
           birthday: "2004-04-13"
           version: "{years}.{months}.{bump}"
           bump-files: |
             projects/**/package.json
             package.json
+            package-lock.json
           output-file: projects/CHANGELOG.md
   build-deploy:
     if: needs.release.outputs.released == 'true'
@@ -41,37 +46,36 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: "main"
+          ref: refs/tags/${{ needs.release.outputs.tag }}
       - uses: actions/setup-node@v6
         with:
-          node-version: "22"
-          cache: "yarn"
-      - run: yarn --frozen-lockfile
+          node-version-file: .github/.node-version
+          cache: npm
+      - run: npm ci
       - name: 🛠 Build everything
-        run: yarn nx-all build
-      - name: 📦 Zip projects dist folders
+        run: npm run build:all
+      - name: 📦 Zip each project
+        env:
+          RELEASE_TAG: ${{ needs.release.outputs.tag }}
         run: |
           mkdir -p dist/artifacts
-          cd dist/projects
-          for package in */; do
-            zip -r ../artifacts/$(basename $package)-${{ needs.release.outputs.tag }}.zip $package;
+          for project in dist/projects/*/; do
+            name=$(basename "$project")
+            (cd "$project" && zip -qr "../../artifacts/${name}-${RELEASE_TAG}.zip" .)
           done
-      - uses: softprops/action-gh-release@v1
+      - uses: softprops/action-gh-release@v3
         with:
           name: "${{ needs.release.outputs.tag }} 🎉"
           tag_name: ${{ needs.release.outputs.tag }}
           body: ${{ needs.release.outputs.release_notes }}
-          files: |
-            dist/artifacts/*
-      - name: ⚡️ Update npm
-        run: npm install -g npm@latest
+          files: dist/artifacts/*.zip
       - name: 🎉 Publish CLI-Card to npm
-        run: |
-          cd dist/projects/cli-card
-          npm publish --access public --provenance
+        working-directory: dist/projects/cli-card
+        run: npm publish --access public --provenance
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
-          repoToken: "${{ secrets.GITHUB_TOKEN }}"
-          firebaseServiceAccount: "${{ secrets.FIREBASE_SERVICE_ACCOUNT_RABRAGHIB }}"
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_RABRAGHIB }}
           channelId: live
           projectId: rabraghib
+          target: portfolio

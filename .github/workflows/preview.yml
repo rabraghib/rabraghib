@@ -1,23 +1,27 @@
 name: 👀 Hosting Preview
-
 on:
   pull_request:
     branches:
       - main
-
 jobs:
   preview:
-    if: "${{ github.event.pull_request.head.repo.full_name == github.repository }}"
+    if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      checks: write
+      pull-requests: write
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v6
         with:
-          node-version: "22"
-          cache: "yarn"
-      - run: yarn --frozen-lockfile && yarn build portfolio
+          node-version-file: .github/.node-version
+          cache: npm
+      - run: npm ci
+      - run: npm run build
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
-          repoToken: "${{ secrets.GITHUB_TOKEN }}"
-          firebaseServiceAccount: "${{ secrets.FIREBASE_SERVICE_ACCOUNT_RABRAGHIB }}"
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_RABRAGHIB }}
           projectId: rabraghib
+          target: portfolio
